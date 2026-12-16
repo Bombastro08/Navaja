@@ -43,11 +43,11 @@
 
 Navaja no está en la Chrome Web Store, así que se instala a mano (son 2 minutos):
 
-1. Ve a [**Releases**](../../releases) y descarga el último `navaja-vX.X.X.zip`.
-2. Descomprímelo en una carpeta que no vayas a borrar (por ejemplo, en *Documentos*).
+1. Arriba en esta página pulsa el botón verde **Code → Download ZIP**.
+2. Descomprímelo en una carpeta que no vayas a borrar (por ejemplo, en *Documentos*). Se creará la carpeta `navaja-main`.
 3. Abre `chrome://extensions` en Chrome.
 4. Activa **Modo de desarrollador** (arriba a la derecha).
-5. Pulsa **Cargar descomprimida** y elige la carpeta `navaja`.
+5. Pulsa **Cargar descomprimida** y elige la carpeta `navaja-main`.
 6. (Opcional) Fíjala en la barra con el icono del puzle 🧩.
 
 Para abrir PDF que tengas **en tu ordenador**, entra en *Detalles* de Navaja y activa **Permitir acceso a URLs de archivos**.
@@ -56,7 +56,7 @@ Funciona también en Edge, Brave y Opera (cualquier navegador basado en Chromium
 
 ### Actualizar
 
-Descarga la nueva versión, sustituye los archivos de la carpeta y pulsa ↻ en Navaja en `chrome://extensions`. Tus datos (elementos ocultos, subrayados, notas…) se conservan siempre que uses **la misma carpeta**.
+Descarga de nuevo el ZIP, sustituye los archivos de la carpeta y pulsa ↻ en Navaja en `chrome://extensions`. Tus datos (elementos ocultos, subrayados, notas…) se conservan siempre que uses **la misma carpeta**.
 
 ## Atajos de teclado
 
