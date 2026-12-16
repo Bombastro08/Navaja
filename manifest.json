@@ -1,0 +1,107 @@
+{
+  "manifest_version": 3,
+  "name": "Navaja",
+  "version": "2.3.1",
+  "description": "Herramientas para leer y estudiar en la web: borrador, modo lectura, subrayador (también en PDF), notas, copiar limpio, modo oscuro, velocidad de vídeo y limitador de tiempo.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "alarms",
+    "idle",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "opciones.html",
+  "action": {
+    "default_title": "Navaja",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "defaults.js",
+        "core.js",
+        "modules/borrador.js",
+        "modules/oscuro.js",
+        "modules/lectura.js",
+        "modules/subrayador.js",
+        "modules/notas.js",
+        "modules/copiar.js",
+        "modules/limitador.js"
+      ]
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "js": [
+        "modules/video.js"
+      ]
+    }
+  ],
+  "commands": {
+    "toggle-picker": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Borrador: activar / desactivar el modo borrar"
+    },
+    "reader": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Abrir / cerrar el modo lectura"
+    },
+    "dark": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Modo oscuro en esta web"
+    },
+    "note": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Abrir / cerrar la nota de esta página"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "visor.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

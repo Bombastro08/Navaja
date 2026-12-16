@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Ajustes · Navaja</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { background:var(--soft); }
+    .wrap { max-width:760px; margin:0 auto; padding:28px 20px 80px; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+    header img { width:40px; }
+    h1 { margin:0; font-size:22px; }
+    .card { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+    .card h2 { margin:0 0 4px; font-size:16px; }
+    .card p.d { margin:0 0 12px; color:var(--muted); }
+    .off { color:var(--muted); font-size:12px; margin-left:6px; font-weight:400; }
+    table { width:100%; border-collapse:collapse; }
+    td, th { text-align:left; padding:7px 6px; border-top:1px solid var(--line); vertical-align:middle; }
+    th { color:var(--muted); font-weight:600; font-size:12px; border-top:0; }
+    td.r, th.r { text-align:right; }
+    .line { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+    .muted { color:var(--muted); }
+    .clip { max-width:380px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    a { color:inherit; }
+    .empty { color:var(--muted); padding:6px 0; }
+    .ok { color:#2f9e44; font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><img src="icons/128.png" alt=""><div><h1>Navaja</h1><div class="muted">Ajustes y datos guardados</div></div></header>
+
+    <div class="card" id="c-limitador">
+      <h2>⏳ Limitador de tiempo <span class="off"></span></h2>
+      <p class="d">Minutos al día por web. Al acabarse, la web se tapa (puedes pedir 5 minutos más). Cuenta solo mientras usas el ordenador.</p>
+      <table><thead><tr><th>Web</th><th class="r">Límite</th><th class="r">Hoy</th><th></th></tr></thead><tbody id="limits"></tbody></table>
+      <div class="line"><input type="text" id="limDomain" placeholder="youtube.com"><input type="number" id="limMin" value="30" min="1" style="width:80px"> min/día <button class="red" id="limAdd">Añadir</button></div>
+    </div>
+
+    <div class="card">
+      <h2>📄 Visor de PDF <span class="off" data-mod="pdf"></span></h2>
+      <p class="d">Los PDF se abren en el visor de Navaja, donde puedes subrayar. Desde el visor siempre puedes volver al de Chrome.</p>
+      <label class="line"><input type="checkbox" id="pdfAuto"> Abrir los PDF automáticamente en el visor de Navaja</label>
+      <div class="line"><span class="muted" id="fileAccess"></span><button class="small" id="fileAccessBtn" hidden>Abrir ajustes de Navaja</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🌙 Modo oscuro <span class="off" data-mod="oscuro"></span></h2>
+      <p class="d">Puedes activarlo en todas las webs y desactivarlo en las que ya son oscuras.</p>
+      <label class="line"><input type="checkbox" id="darkAll"> Activar en todas las webs por defecto</label>
+      <table><tbody id="darkSites"></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>⏩ Velocidad de vídeo <span class="off" data-mod="video"></span></h2>
+      <div class="line">Las teclas S / D / R funcionan <select id="vMode"><option value="fullscreen">solo con el vídeo en pantalla completa</option><option value="playing">en pantalla completa o mientras el vídeo se reproduce</option></select></div>
+      <div class="line">Cada pulsación de S / D cambia <select id="vStep"><option value="0.1">0,1×</option><option value="0.25">0,25×</option><option value="0.5">0,5×</option></select></div>
+    </div>
+
+    <div class="card">
+      <h2>🖍️ Subrayados <span class="off" data-mod="subrayador"></span></h2>
+      <p class="d">Todas las páginas donde has subrayado algo.</p>
+      <table><tbody id="hls"></tbody></table>
+      <div class="line"><button id="hlExport">Exportar todos a Markdown (.md)</button></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Notas <span class="off" data-mod="notas"></span></h2>
+      <table><tbody id="notes"></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>🧽 Borrador: webs con elementos ocultos <span class="off" data-mod="borrador"></span></h2>
+      <table><tbody id="sites"></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>💾 Copia de seguridad</h2>
+      <p class="d">Guarda todo (herramientas, ocultos, subrayados, notas, límites) en un archivo, o recupéralo.</p>
+      <div class="line"><button id="exp">Exportar copia</button><button id="imp">Importar copia</button><input type="file" id="impFile" accept=".json" hidden><span class="ok" id="impOk"></span></div>
+    </div>
+  </div>
+  <script src="defaults.js"></script>
+  <script src="opciones.js"></script>
+</body>
+</html>

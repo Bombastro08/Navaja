@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width:360px; }
+    header { display:flex; align-items:center; gap:10px; padding:14px 16px 8px; }
+    header img { width:28px; height:28px; }
+    h1 { font-size:15px; margin:0; }
+    .host { color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:270px; }
+    nav { display:flex; gap:4px; padding:0 12px; border-bottom:1px solid var(--line); }
+    nav button { flex:1; background:none; color:var(--muted); border-radius:0; border-bottom:2px solid transparent; padding:9px 4px; }
+    nav button:hover { background:none; color:var(--fg); }
+    nav button.sel { color:var(--fg); border-bottom-color:var(--red); }
+    section { padding:12px 16px 14px; max-height:470px; overflow:auto; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+    .tile { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; padding:10px 12px;
+            background:var(--soft); color:var(--fg); border:1px solid var(--line); border-radius:10px; font-weight:600; }
+    .tile:hover { background:var(--line); }
+    .tile .ic { font-size:18px; }
+    .tile small { font-weight:400; color:var(--muted); font-size:11px; }
+    .row { display:flex; align-items:center; gap:10px; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line); }
+    .row:first-child { border-top:0; }
+    .row .txt { flex:1; min-width:0; }
+    .row small { display:block; color:var(--muted); font-size:11px; }
+    .mod .ic { width:22px; text-align:center; font-size:16px; }
+    .empty { color:var(--muted); padding:10px 0; }
+    .sess { display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:8px; }
+    .sess:hover { background:var(--soft); }
+    .sess .txt { flex:1; min-width:0; }
+    .sess b, .sess small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .sess small { color:var(--muted); font-size:11px; font-weight:400; }
+    .save { display:flex; gap:6px; margin-bottom:6px; }
+    .save input[type=text] { flex:1; }
+    .check { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; margin-bottom:10px; }
+    h2 { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:14px 0 6px; font-weight:600; }
+    h2:first-child { margin-top:0; }
+    footer { display:flex; justify-content:space-between; padding:10px 16px 14px; border-top:1px solid var(--line); }
+    .link { background:none; color:var(--muted); text-decoration:underline; padding:0; font-weight:400; }
+    .link:hover { background:none; color:var(--fg); }
+    .limit { display:flex; gap:6px; align-items:center; }
+    .limit input { width:58px; }
+    .tipbox { position:fixed; left:12px; right:12px; z-index:10; padding:8px 11px; border-radius:9px; background:#1d1d20; color:#f1f1f3;
+              font-size:12px; line-height:1.45; box-shadow:0 6px 20px rgba(0,0,0,.3); pointer-events:none; opacity:0; transition:opacity .12s; }
+    @media (prefers-color-scheme: dark) { .tipbox { background:#f1f1f3; color:#1d1d20; } }
+    .tipbox.on { opacity:1; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" alt="">
+    <div><h1>Navaja</h1><div class="host" id="host">…</div></div>
+  </header>
+  <nav>
+    <button data-pane="web">Esta web</button>
+    <button data-pane="mods">Herramientas</button>
+  </nav>
+
+  <section id="web" hidden></section>
+  <section id="mods" hidden></section>
+
+  <footer>
+    <button class="link" id="options" data-tip="Límites de tiempo, modo oscuro en todas las webs, lista de subrayados y notas, webs con cosas ocultas y copia de seguridad.">Más ajustes y datos guardados</button>
+    <button class="link" id="shortcuts" data-tip="Cambia las combinaciones de teclas de cada herramienta.">Atajos</button>
+  </footer>
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

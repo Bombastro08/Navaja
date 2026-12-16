@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>PDF · Navaja</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="visor.css">
+</head>
+<body>
+  <div class="bar">
+    <div class="name" id="name" data-tip="">Abriendo…</div>
+    <div class="group">
+      <button id="prev" title="Página anterior">‹</button>
+      <input id="pageNum" type="text" value="1" title="Ir a la página"><span class="muted" id="pageCount">/ –</span>
+      <button id="next" title="Página siguiente">›</button>
+    </div>
+    <div class="group">
+      <button id="zoomOut" title="Alejar">−</button>
+      <select id="zoom" title="Zoom">
+        <option value="width">Ajustar ancho</option>
+        <option value="page">Página entera</option>
+        <option value="0.75">75 %</option>
+        <option value="1">100 %</option>
+        <option value="1.25">125 %</option>
+        <option value="1.5">150 %</option>
+        <option value="2">200 %</option>
+      </select>
+      <button id="zoomIn" title="Acercar">+</button>
+    </div>
+    <div class="group">
+      <button id="hlList" title="Ver todos los subrayados de este PDF">🖍️ <span id="hlCount">0</span></button>
+      <button id="dark" title="Modo oscuro">🌙</button>
+      <button id="download" title="Descargar el PDF original">⬇</button>
+      <button id="chrome" title="Abrir este PDF en el visor normal de Chrome">Visor de Chrome</button>
+    </div>
+  </div>
+
+  <div id="pages"></div>
+  <div class="msg" id="msg" hidden></div>
+
+  <aside id="side" hidden>
+    <div class="side-head"><b>Subrayados</b><button id="sideCopy" class="small">Copiar todo</button><button id="sideClose" class="x">×</button></div>
+    <div id="sideList"></div>
+  </aside>
+
+  <div class="tb" id="tb" hidden>
+    <button class="dot" data-c="y" style="background:#ffe066" title="Amarillo"></button>
+    <button class="dot" data-c="g" style="background:#8ce99a" title="Verde"></button>
+    <button class="dot" data-c="b" style="background:#74c0fc" title="Azul"></button>
+    <button class="dot" data-c="p" style="background:#faa2c1" title="Rosa"></button>
+    <button class="small" id="tbCopy" hidden>Copiar</button>
+    <button class="small" id="tbDel" hidden>Quitar</button>
+  </div>
+
+  <script type="module" src="visor.js"></script>
+</body>
+</html>
