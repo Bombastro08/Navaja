@@ -8,7 +8,11 @@
 </head>
 <body>
   <div class="bar">
-    <div class="name" id="name" data-tip="">Abriendo…</div>
+    <button id="navBtn" title="Índice y miniaturas de las páginas">☰</button>
+    <div class="name" id="name">Abriendo…</div>
+    <div class="group">
+      <button id="searchBtn" title="Buscar en el PDF (Ctrl+F)">🔍</button>
+    </div>
     <div class="group">
       <button id="prev" title="Página anterior">‹</button>
       <input id="pageNum" type="text" value="1" title="Ir a la página"><span class="muted" id="pageCount">/ –</span>
@@ -28,18 +32,36 @@
       <button id="zoomIn" title="Acercar">+</button>
     </div>
     <div class="group">
-      <button id="hlList" title="Ver todos los subrayados de este PDF">🖍️ <span id="hlCount">0</span></button>
+      <button id="hlList" title="Subrayados y comentarios de este PDF">🖍️ <span id="hlCount">0</span></button>
       <button id="dark" title="Modo oscuro">🌙</button>
       <button id="download" title="Descargar el PDF original">⬇</button>
       <button id="chrome" title="Abrir este PDF en el visor normal de Chrome">Visor de Chrome</button>
     </div>
   </div>
 
+  <div class="search" id="search" hidden>
+    <input id="q" type="text" placeholder="Buscar en el PDF…" autocomplete="off">
+    <span class="muted" id="qCount"></span>
+    <button id="qPrev" title="Anterior (Shift+Enter)">↑</button>
+    <button id="qNext" title="Siguiente (Enter)">↓</button>
+    <button id="qClose" class="x" title="Cerrar (Esc)">×</button>
+  </div>
+
+  <nav id="nav" hidden>
+    <div class="tabs">
+      <button data-t="outline">Índice</button>
+      <button data-t="thumbs">Páginas</button>
+    </div>
+    <div class="nav-body" id="outline"></div>
+    <div class="nav-body" id="thumbs" hidden></div>
+  </nav>
+
   <div id="pages"></div>
   <div class="msg" id="msg" hidden></div>
 
   <aside id="side" hidden>
     <div class="side-head"><b>Subrayados</b><button id="sideCopy" class="small">Copiar todo</button><button id="sideClose" class="x">×</button></div>
+    <div class="side-export">Exportar apuntes: <button id="expPage" class="small">Por páginas</button><button id="expColor" class="small">Por colores</button></div>
     <div id="sideList"></div>
   </aside>
 
@@ -48,9 +70,17 @@
     <button class="dot" data-c="g" style="background:#8ce99a" title="Verde"></button>
     <button class="dot" data-c="b" style="background:#74c0fc" title="Azul"></button>
     <button class="dot" data-c="p" style="background:#faa2c1" title="Rosa"></button>
+    <button class="small" id="tbNote" hidden>💬 Comentar</button>
     <button class="small" id="tbCopy" hidden>Copiar</button>
     <button class="small" id="tbDel" hidden>Quitar</button>
   </div>
+
+  <div class="notebox" id="noteBox" hidden>
+    <textarea id="noteText" placeholder="Escribe un comentario para este subrayado…"></textarea>
+    <div class="row"><button class="small" id="noteCancel">Cancelar</button><button class="small red" id="noteSave">Guardar</button></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
 
   <script type="module" src="visor.js"></script>
 </body>

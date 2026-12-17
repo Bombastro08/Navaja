@@ -24,7 +24,7 @@
 | 🧽 | **Borrador de páginas** | Haz clic en cualquier parte de una web (botones, logos, banners, imágenes…) para ocultarla. Seguirá oculta cada vez que vuelvas, y tienes una lista para deshacerlo. |
 | 📖 | **Modo lectura** | Muestra solo el texto del artículo, sin menús ni anuncios. Puedes cambiar el tamaño de letra, el ancho y el tema (claro, sepia u oscuro). |
 | 🖍️ | **Subrayador** | Selecciona texto y elige un color. Los subrayados se guardan y vuelven a aparecer al volver a la página. |
-| 📄 | **Visor de PDF** | Los PDF se abren en un visor propio donde puedes subrayar, ver la lista de subrayados con su página, copiarlos como apuntes y usar el modo oscuro. |
+| 📄 | **Visor de PDF** | Los PDF se abren en un visor propio con buscador (sin importar tildes ni mayúsculas), índice y miniaturas de las páginas, subrayados con comentarios, exportación de apuntes por páginas o por colores, modo oscuro, y vuelve a la página donde lo dejaste. |
 | 📝 | **Notas** | Una nota pegada a cada página (o a todo un sitio) que aparece cuando vuelves. |
 | 🌙 | **Modo oscuro** | Oscurece las webs que elijas, o todas. Las fotos y los vídeos mantienen sus colores. |
 | ⏩ | **Velocidad de vídeo** | Con el vídeo en pantalla completa: <kbd>S</kbd> más lento, <kbd>D</kbd> más rápido, <kbd>R</kbd> normal. Funciona también en vídeos incrustados (YouTube, Vimeo…). |

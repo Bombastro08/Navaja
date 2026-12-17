@@ -59,7 +59,7 @@ body.dark .hl { opacity:.42; }
 .msg .actions { display:flex; gap:8px; }
 
 aside { position:fixed; top:48px; right:0; bottom:0; width:340px; z-index:15; background:var(--bar); border-left:1px solid var(--line);
-        display:flex; flex-direction:column; box-shadow:-8px 0 24px rgba(0,0,0,.08); }
+        display:flex; flex-direction:column; }
 .side-head { display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid var(--line); }
 .side-head b { flex:1; }
 #sideList { overflow:auto; padding:8px; }
@@ -71,3 +71,54 @@ aside { position:fixed; top:48px; right:0; bottom:0; width:340px; z-index:15; ba
 .empty { color:var(--muted); padding:10px; }
 
 [hidden] { display:none !important; }
+
+/* ---------- Paneles laterales ---------- */
+body.nav-open #pages { padding-left:276px; }
+body.side-open #pages { padding-right:356px; }
+#pages { transition:padding .15s; }
+
+nav { position:fixed; top:48px; left:0; bottom:0; width:260px; z-index:15; background:var(--bar); border-right:1px solid var(--line);
+      display:flex; flex-direction:column; }
+.tabs { display:flex; border-bottom:1px solid var(--line); }
+.tabs button { flex:1; border:0; border-radius:0; background:none; height:38px; color:var(--muted); border-bottom:2px solid transparent; }
+.tabs button.sel { color:var(--fg); border-bottom-color:#f03e3e; }
+.nav-body { flex:1; overflow:auto; padding:8px; }
+#outline ul { list-style:none; margin:0; padding:0; }
+#outline ul ul { padding-left:14px; }
+.ol-item { display:block; width:100%; height:auto; min-height:28px; text-align:left; border:0; background:none; font-weight:500;
+           padding:5px 8px; border-radius:6px; line-height:1.35; }
+.ol-item:hover { background:var(--btnh); }
+#outline > ul > li > .ol-item { font-weight:700; }
+#thumbs { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.thumb { cursor:pointer; text-align:center; font-size:11px; color:var(--muted); }
+.thumb .tc { width:150px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); border:3px solid transparent; border-radius:3px; }
+.thumb canvas { display:block; width:100%; }
+body.dark .thumb canvas { filter:invert(.88) hue-rotate(180deg); }
+.thumb.cur .tc { border-color:#f03e3e; }
+.thumb:hover .tc { border-color:#ffa8a8; }
+
+/* ---------- Búsqueda ---------- */
+.search { position:fixed; top:54px; right:16px; z-index:25; display:flex; align-items:center; gap:6px; padding:6px 8px;
+          background:var(--bar); border:1px solid var(--line); border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+body.side-open .search { right:356px; }
+#q { width:220px; padding:0 10px; font-weight:400; }
+#qCount { min-width:70px; font-size:12px; text-align:center; }
+.srLayer { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.sr { position:absolute; background:rgba(255,190,0,.35); border-radius:2px; }
+.sr.cur { background:rgba(255,120,0,.55); outline:2px solid #ff6a00; }
+
+/* ---------- Comentarios ---------- */
+.badgeLayer { position:absolute; inset:0; pointer-events:none; z-index:2; }
+.badge { position:absolute; font-size:13px; transform:translate(-30%, -70%); filter:drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+.item .note { margin-top:5px; padding:5px 8px; border-radius:6px; background:var(--bar); font-style:italic; color:var(--fg); }
+.notebox { position:fixed; z-index:31; width:300px; padding:10px; border-radius:12px; background:#1d1d20; box-shadow:0 8px 30px rgba(0,0,0,.35); }
+.notebox textarea { width:100%; min-height:90px; resize:vertical; border:0; border-radius:8px; padding:8px; font:14px/1.4 system-ui,sans-serif; background:#fff8c5; color:#222; }
+.notebox .row { display:flex; justify-content:flex-end; gap:6px; margin-top:8px; }
+.notebox button { background:#33333a; color:#fff; border-color:#44444c; }
+.notebox button.red, button.red { background:#f03e3e; border-color:#f03e3e; color:#fff; }
+.side-export { display:flex; align-items:center; gap:6px; padding:8px 12px; border-bottom:1px solid var(--line); font-size:12px; color:var(--muted); }
+
+/* ---------- Aviso ---------- */
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:40; display:flex; align-items:center; gap:10px;
+         padding:9px 10px 9px 16px; border-radius:12px; background:#1d1d20; color:#fff; box-shadow:0 8px 30px rgba(0,0,0,.35); }
+.toast button { height:28px; background:#33333a; color:#fff; border-color:#44444c; font-size:12px; }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Navaja",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "Herramientas para leer y estudiar en la web: borrador, modo lectura, subrayador (también en PDF), notas, copiar limpio, modo oscuro, velocidad de vídeo y limitador de tiempo.",
   "permissions": [
     "storage",
