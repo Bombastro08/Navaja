@@ -17,6 +17,12 @@
 
 ---
 
+## 🆕 Novedades de la versión 2.4.0
+
+El visor de PDF ahora tiene **buscador** (<kbd>Ctrl</kbd>+<kbd>F</kbd>), **índice y miniaturas** de las páginas, **comentarios** en los subrayados, **exportar apuntes** por páginas o por colores, y **vuelve a la página donde lo dejaste**.
+
+¿Ya la tenías instalada? Mira [cómo actualizar](#actualizar). Historial completo en [CHANGELOG.md](CHANGELOG.md).
+
 ## Qué hace
 
 | | Herramienta | Para qué sirve |
